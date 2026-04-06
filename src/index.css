@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader", ui-serif, Georgia, serif;
+
+  --color-surface: #f9f9f9;
+  --color-surface-low: #f2f4f4;
+  --color-surface-lowest: #ffffff;
+  --color-surface-high: #e4e9ea;
+  --color-surface-highest: #dde4e5;
+  
+  --color-on-surface: #2d3435;
+  --color-on-surface-variant: #5a6061;
+  
+  --color-primary: #5f5e5e;
+  --color-primary-dim: #535252;
+  --color-on-primary: #faf7f6;
+  
+  --color-outline: #757c7d;
+  --color-outline-variant: #adb3b4;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-on-surface font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+.editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 2rem;
+}
+
+/* Custom scrollbar for a cleaner look */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-surface;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-outline-variant/30;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-outline-variant/50;
+}
